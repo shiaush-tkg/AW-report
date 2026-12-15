@@ -15,61 +15,62 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin=""></script>
   <style>
     /* ==========================================================================
-       🎄 莫蘭迪聖誕配色主題（霧藍 #6697b0 / 鼠尾草綠 #66b08f / 奶油黃 #ffe074 / 煙燻粉紅 #d07a7a / 灰褐棕 #9e8d68）
+       🎨 Power BI 主題色票（亮天藍 #118dff / 深海藍 #12239e / 洋紅粉 #e044a7 / 深紫 #6b007b / 活力橘 #e66c37 / 皇家紫 #744ec2 / 琥珀金 #d9b300 / 珊瑚紅 #d64550）
        ========================================================================== */
     :root {
-      --morandi-blue: #6697b0;    /* 莫蘭迪霧藍 */
-      --morandi-green: #66b08f;   /* 莫蘭迪鼠尾草綠 */
-      --morandi-yellow: #ffe074;  /* 莫蘭迪奶油黃 */
-      --morandi-red: #d07a7a;     /* 莫蘭迪煙燻粉紅 */
-      --morandi-brown: #9e8d68;   /* 莫蘭迪灰褐棕 */
+      --pbi-blue: #118dff;        /* 亮天藍 */
+      --pbi-navy: #12239e;        /* 深海藍 */
+      --pbi-magenta: #e044a7;     /* 洋紅粉 */
+      --pbi-plum: #6b007b;        /* 深紫羅蘭 */
+      --pbi-orange: #e66c37;      /* 活力橘 */
+      --pbi-violet: #744ec2;      /* 皇家紫 */
+      --pbi-gold: #d9b300;        /* 琥珀金 */
+      --pbi-coral: #d64550;       /* 珊瑚紅 */
 
-      --primary-color: #6697b0;   /* 主色調：莫蘭迪霧藍 */
-      --primary-light: #66b08f;   /* 漸層搭配：鼠尾草綠 */
-      --bg-color: #f4f3ef;        /* 溫潤莫蘭迪米灰背景 */
+      --primary-color: #118dff;   /* 主色調：亮天藍 */
+      --primary-light: #744ec2;   /* 漸層搭配：皇家紫 */
+      --bg-color: #f3f6fc;        /* 冰藍淡紫底色 */
       --card-bg: #ffffff;         /* 卡片純白背景 */
-      --text-color: #2f3538;      /* 柔和炭灰內文 */
-      --accent-blue: #6697b0;     /* 數據重點高亮色 */
+      --text-color: #1f1f1f;      /* 主要文字顏色 */
+      --accent-blue: #118dff;     /* 數據重點高亮色 */
     }
 
-    /* Power BI Desktop 經典字體與莫蘭迪聖誕視覺細節 */
+    /* Power BI Desktop 經典字體與主題漸層背景 */
     body {
       font-family: "Segoe UI", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-color);
       background-image:
-        radial-gradient(circle at 12% 14%, rgba(102, 151, 176, 0.14) 0%, transparent 32%),
-        radial-gradient(circle at 88% 12%, rgba(208, 122, 122, 0.12) 0%, transparent 28%),
-        radial-gradient(circle at 84% 86%, rgba(255, 224, 116, 0.18) 0%, transparent 30%);
+        linear-gradient(35deg, rgba(17, 141, 255, 0.11) 0%, rgba(116, 78, 194, 0.06) 52%, rgba(224, 68, 167, 0.11) 100%);
       color: var(--text-color);
       margin: 0;
       padding: 0;
       overflow-x: hidden;
     }
 
-    /* 頂部莫蘭迪聖誕漸層橫幅（霧藍 → 鼠尾草綠 → 煙燻粉紅，搭配奶油黃底線） */
+    /* 頂部主題漸層橫幅（深海藍 → 亮天藍 → 皇家紫 → 洋紅粉，搭配琥珀金底線） */
     .pbi-header {
-      background: linear-gradient(95deg, #6697b0 0%, #66b08f 54%, #d07a7a 100%);
-      box-shadow: 0 3px 12px rgba(102, 151, 176, 0.25);
-      border-bottom: 3px solid var(--morandi-yellow);
+      background: linear-gradient(95deg, #12239e 0%, #118dff 42%, #744ec2 76%, #e044a7 100%);
+      box-shadow: 0 3px 12px rgba(18, 35, 158, 0.24);
+      border-bottom: 3px solid var(--pbi-gold);
     }
 
-    /* Power BI 經典卡片陰影與莫蘭迪鑲邊 */
+    /* Power BI 經典卡片陰影與淡紫藍邊框 */
     .pbi-card {
       background: var(--card-bg);
       border-radius: 10px;
-      border: 1px solid #dfd9ce;
-      box-shadow: 0 3px 10px rgba(158, 141, 104, 0.10), 0 1px 3px rgba(102, 151, 176, 0.12);
+      border: 1px solid #dde3f2;
+      box-shadow: 0 3px 10px rgba(18, 35, 158, 0.07), 0 1px 3px rgba(116, 78, 194, 0.10);
     }
 
     /* 主色調按鈕樣式 */
     .pbi-primary-outline-btn {
-      border-color: var(--morandi-blue);
-      color: #466e83;
-      background-color: #f3f7f9;
+      border-color: var(--pbi-blue);
+      color: var(--pbi-navy);
+      background-color: #eef6ff;
     }
     .pbi-primary-outline-btn:hover {
-      background: linear-gradient(90deg, var(--morandi-blue), var(--morandi-green));
-      border-color: var(--morandi-blue);
+      background: linear-gradient(90deg, var(--pbi-blue), var(--pbi-violet));
+      border-color: var(--pbi-violet);
       color: #ffffff;
     }
 
@@ -103,8 +104,8 @@
       transition: all 0.1s ease;
     }
     .pbi-checkbox.checked {
-      background-color: var(--morandi-green);
-      border-color: var(--morandi-green);
+      background-color: var(--pbi-blue);
+      border-color: var(--pbi-blue);
     }
     .pbi-checkbox.checked::after {
       content: "";
@@ -116,13 +117,13 @@
     }
     .pbi-checkbox.indeterminate {
       background-color: #ffffff;
-      border-color: var(--morandi-red);
+      border-color: var(--pbi-magenta);
     }
     .pbi-checkbox.indeterminate::after {
       content: "";
       width: 8px;
       height: 8px;
-      background-color: var(--morandi-red);
+      background-color: var(--pbi-magenta);
     }
 
     /* Leaflet 地圖與 Power BI 風格微調（桌面版固定高度 360px） */
@@ -140,16 +141,29 @@
       color: var(--text-color);
     }
     .leaflet-tooltip.pbi-map-tooltip {
-      background: rgba(65, 97, 114, 0.96);
+      background: rgba(18, 35, 158, 0.95);
       color: #ffffff;
-      border: 1.5px solid var(--morandi-yellow);
+      border: 1.5px solid var(--pbi-gold);
       border-radius: 6px;
       padding: 6px 10px;
       font-size: 12px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
     .leaflet-tooltip.pbi-map-tooltip::before {
-      border-top-color: rgba(65, 97, 114, 0.96);
+      border-top-color: rgba(18, 35, 158, 0.95);
+    }
+    /* 消除高解析度螢幕圖磚接縫白線 */
+    .leaflet-tile-container img {
+      outline: 1px solid transparent;
+    }
+    /* 手機版經典水滴型地圖圖釘樣式 */
+    .pbi-pin-icon {
+      background: transparent;
+      border: none;
+      transition: transform 0.15s ease;
+    }
+    .pbi-pin-icon:hover {
+      transform: scale(1.14) translateY(-2px);
     }
 
     /* QR Code 清晰白底靜音區容器 */
@@ -158,12 +172,12 @@
       height: 272px;
       padding: 16px;
       background: #ffffff;
-      border: 1.5px solid var(--morandi-brown);
+      border: 1.5px solid var(--pbi-violet);
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 8px rgba(158, 141, 104, 0.16);
+      box-shadow: 0 2px 8px rgba(116, 78, 194, 0.16);
     }
     .qr-box-wrapper img,
     .qr-box-wrapper canvas {
@@ -178,6 +192,7 @@
     @media (max-width: 768px) {
       #leaflet-map {
         height: 300px;
+        background-color: #b4d8eb;
       }
       .mobile-slicer-collapsed {
         display: none;
@@ -186,38 +201,38 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-  <!-- 1. 頂部橫幅標題列（莫蘭迪聖誕柔和質感氛圍） -->
+  <!-- 1. 頂部橫幅標題列（Power BI 主題色票漸層） -->
   <header class="pbi-header px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
     <div class="flex items-center gap-2">
-      <span class="text-lg sm:text-xl drop-shadow-xs">🎄</span>
+      <span class="text-lg sm:text-xl drop-shadow-xs">📊</span>
       <h1 class="text-white font-extrabold text-base sm:text-xl tracking-wide drop-shadow-xs">
         執行摘要 – 銷售報告 報告人：[!請填寫你的班級學號與姓名!]
       </h1>
-      <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#ffe074] text-[#4a412d] border border-[#9e8d68]">
-        ✨ Morandi Christmas
+      <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#d9b300] text-[#1f1a00] border border-white/60">
+        ✨ Power BI Theme
       </span>
     </div>
 
     <div class="flex flex-wrap items-center gap-2">
-      <!-- 商業決策洞察按鈕（莫蘭迪奶油黃主題） -->
+      <!-- 商業決策洞察按鈕（琥珀金主題） -->
       <button id="insights-toggle-btn" type="button"
-        class="bg-[#ffe074] hover:bg-[#ffea9c] text-[#4a412d] border border-[#9e8d68] text-xs font-bold px-3 py-1.5 rounded-full shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+        class="bg-[#d9b300] hover:bg-[#ecc514] text-[#1f1a00] border border-white/70 text-xs font-bold px-3 py-1.5 rounded-full shadow-xs transition flex items-center gap-1.5 cursor-pointer"
         title="開啟微軟官方三大商業決策問題與定位驗證">
         <span>💡 商業決策洞察</span>
       </button>
 
-      <!-- 手機掃描 QR Code 分享按鈕（莫蘭迪煙燻粉紅點綴） -->
+      <!-- 手機掃描 QR Code 分享按鈕（洋紅粉點綴） -->
       <button id="open-qr-modal-btn" type="button"
-        class="bg-white/95 hover:bg-white text-[#2f3538] border border-[#d07a7a] text-xs font-bold px-3 py-1.5 rounded-full shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+        class="bg-white/95 hover:bg-white text-[#1f1f1f] border border-[#e044a7] text-xs font-bold px-3 py-1.5 rounded-full shadow-xs transition flex items-center gap-1.5 cursor-pointer"
         title="開啟手機掃描 QR Code 與 PNG 下載">
         <span>📱 手機掃描 QR Code</span>
       </button>
 
       <!-- 黃金對帳即時狀態徽章 -->
       <button id="audit-badge" type="button"
-        class="bg-[#4b7287]/95 hover:bg-[#4b7287] text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-[#ffe074]/90 backdrop-blur-sm transition flex items-center gap-1.5 cursor-pointer"
+        class="bg-[#12239e]/90 hover:bg-[#12239e] text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-[#d9b300] backdrop-blur-sm transition flex items-center gap-1.5 cursor-pointer"
         title="點擊檢視黃金對帳檢核明細">
-        <span class="inline-block w-2 h-2 rounded-full bg-[#ffe074]"></span>
+        <span class="inline-block w-2 h-2 rounded-full bg-[#d9b300]"></span>
         <span id="audit-badge-text">黃金對帳驗證通過</span>
       </button>
     </div>
@@ -235,61 +250,61 @@
   </section>
 
   <!-- 💡 商業決策洞察互動面板（預設隱藏，點擊頂部「商業決策洞察」切換） -->
-  <section id="insights-panel" class="hidden bg-[#f8f6f1] border-b border-[#9e8d68]/40 px-3 sm:px-4 py-3.5 shadow-inner">
+  <section id="insights-panel" class="hidden bg-[#eef3fc] border-b border-[#744ec2]/30 px-3 sm:px-4 py-3.5 shadow-inner">
     <div class="max-w-[1600px] mx-auto">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-2">
-          <span class="text-base">🎁</span>
-          <h2 class="font-bold text-sm sm:text-base text-[#2f3538]">微軟官方三大商業決策洞察（點擊「定位驗證」自動聯動圖表）</h2>
+          <span class="text-base">📌</span>
+          <h2 class="font-bold text-sm sm:text-base text-[#12239e]">微軟官方三大商業決策洞察（點擊「定位驗證」自動聯動圖表）</h2>
         </div>
         <button id="close-insights-panel" type="button"
-          class="text-xs font-semibold text-[#6e6146] hover:text-[#2f3538] bg-white px-2.5 py-1 rounded-full border border-[#9e8d68] cursor-pointer">
+          class="text-xs font-semibold text-[#12239e] hover:text-[#6b007b] bg-white px-2.5 py-1 rounded-full border border-[#744ec2] cursor-pointer">
           收合面板 ✕
         </button>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
         <!-- 洞察 1 -->
-        <div class="pbi-card p-3 flex flex-col justify-between border-l-4 border-l-[#6697b0]">
+        <div class="pbi-card p-3 flex flex-col justify-between border-l-4 border-l-[#118dff]">
           <div>
-            <div class="text-xs font-bold text-[#4d788f] mb-1">問題 1｜單日銷售高峰洞察</div>
-            <div class="text-sm font-bold text-[#2f3538] mb-1.5">2019 年 2 月中哪一天的銷售量最高？</div>
+            <div class="text-xs font-bold text-[#118dff] mb-1">問題 1｜單日銷售高峰洞察</div>
+            <div class="text-sm font-bold text-[#1f1f1f] mb-1.5">2019 年 2 月中哪一天的銷售量最高？</div>
             <p class="text-xs text-[#4b5256] leading-relaxed mb-3">
-              最高峰為 <strong class="text-[#4d788f]">2019 年 2 月 25 日</strong>，單日全通路銷售額達 <strong>$253,915.47</strong>（排除 <code>[Not Applicable]</code> 純轉售商通路為 <strong>$229,233.58</strong>，單日成交 143 筆明細、487 件商品），顯著領先第二名 2 月 12 日。
+              最高峰為 <strong class="text-[#12239e]">2019 年 2 月 25 日</strong>，單日全通路銷售額達 <strong>$253,915.47</strong>（排除 <code>[Not Applicable]</code> 純轉售商通路為 <strong>$229,233.58</strong>，單日成交 143 筆明細、487 件商品），顯著領先第二名 2 月 12 日。
             </p>
           </div>
           <button type="button" data-insight-action="q1-feb25"
-            class="w-full py-1.5 px-3 rounded-lg text-xs font-bold bg-[#eff5f8] hover:bg-[#6697b0] text-[#456b7f] hover:text-white border border-[#6697b0] transition cursor-pointer">
+            class="w-full py-1.5 px-3 rounded-lg text-xs font-bold bg-[#eef6ff] hover:bg-[#118dff] text-[#12239e] hover:text-white border border-[#118dff] transition cursor-pointer">
             🎯 定位驗證：切換至 2019 年 2 月日線圖
           </button>
         </div>
 
         <!-- 洞察 2 -->
-        <div class="pbi-card p-3 flex flex-col justify-between border-l-4 border-l-[#d07a7a]">
+        <div class="pbi-card p-3 flex flex-col justify-between border-l-4 border-l-[#e044a7]">
           <div>
-            <div class="text-xs font-bold text-[#b25c5c] mb-1">問題 2｜核心區域市場表現</div>
-            <div class="text-sm font-bold text-[#2f3538] mb-1.5">公司在哪個國家取得了最大成功？其訂單數量？</div>
+            <div class="text-xs font-bold text-[#e044a7] mb-1">問題 2｜核心區域市場表現</div>
+            <div class="text-sm font-bold text-[#1f1f1f] mb-1.5">公司在哪個國家取得了最大成功？其訂單數量？</div>
             <p class="text-xs text-[#4b5256] leading-relaxed mb-3">
-              <strong class="text-[#b25c5c]">美國（United States）</strong>為最大核心市場，全期累計訂單數量達 <strong>132,748 筆</strong>（佔 6 國總量 214,378 筆的 <strong>61.92%</strong>），高居全球第一，遠超第二名加拿大（41,761 筆，19.48%）。
+              <strong class="text-[#6b007b]">美國（United States）</strong>為最大核心市場，全期累計訂單數量達 <strong>132,748 筆</strong>（佔 6 國總量 214,378 筆的 <strong>61.92%</strong>），高居全球第一，遠超第二名加拿大（41,761 筆，19.48%）。
             </p>
           </div>
           <button type="button" data-insight-action="q2-usa"
-            class="w-full py-1.5 px-3 rounded-lg text-xs font-bold bg-[#faf0f0] hover:bg-[#d07a7a] text-[#944848] hover:text-white border border-[#d07a7a] transition cursor-pointer">
+            class="w-full py-1.5 px-3 rounded-lg text-xs font-bold bg-[#fdf0f8] hover:bg-[#e044a7] text-[#6b007b] hover:text-white border border-[#e044a7] transition cursor-pointer">
             🎯 定位驗證：高亮美國氣泡並篩選全頁
           </button>
         </div>
 
         <!-- 洞察 3 -->
-        <div class="pbi-card p-3 flex flex-col justify-between border-l-4 border-l-[#66b08f]">
+        <div class="pbi-card p-3 flex flex-col justify-between border-l-4 border-l-[#744ec2]">
           <div>
-            <div class="text-xs font-bold text-[#4a8c6f] mb-1">問題 3｜產品線與通路投資策略</div>
-            <div class="text-sm font-bold text-[#2f3538] mb-1.5">應繼續投資哪些產品類別與轉售商業務？</div>
+            <div class="text-xs font-bold text-[#744ec2] mb-1">問題 3｜產品線與通路投資策略</div>
+            <div class="text-sm font-bold text-[#1f1f1f] mb-1.5">應繼續投資哪些產品類別與轉售商業務？</div>
             <p class="text-xs text-[#4b5256] leading-relaxed mb-3">
-              產品類別應重押核心主力 <strong class="text-[#4a8c6f]">Bikes（$66,302,381.56，佔比 82.41%）</strong>與高附著率 <strong class="text-[#4a8c6f]">Components（$11,799,076.66，佔比 14.67%）</strong>；通路應聚焦 <strong class="text-[#78694a]">Warehouse（$38.73M，48.14%）</strong>與 <strong class="text-[#78694a]">Value Added Reseller（$34.97M，43.46%）</strong>兩大主力經銷體系。
+              產品類別應重押核心主力 <strong class="text-[#744ec2]">Bikes（$66,302,381.56，佔比 82.41%）</strong>與高附著率 <strong class="text-[#744ec2]">Components（$11,799,076.66，佔比 14.67%）</strong>；通路應聚焦 <strong class="text-[#e66c37]">Warehouse（$38.73M，48.14%）</strong>與 <strong class="text-[#e66c37]">Value Added Reseller（$34.97M，43.46%）</strong>兩大主力經銷體系。
             </p>
           </div>
           <button type="button" data-insight-action="q3-matrix"
-            class="w-full py-1.5 px-3 rounded-lg text-xs font-bold bg-[#eff8f4] hover:bg-[#66b08f] text-[#3d785e] hover:text-white border border-[#66b08f] transition cursor-pointer">
+            class="w-full py-1.5 px-3 rounded-lg text-xs font-bold bg-[#f4f0fc] hover:bg-[#744ec2] text-[#6b007b] hover:text-white border border-[#744ec2] transition cursor-pointer">
             🎯 定位驗證：展開全期產品類別與通路矩陣
           </button>
         </div>
@@ -380,15 +395,15 @@
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#605e5c] mb-2">
               <div id="chart-legend-container" class="flex flex-wrap items-center gap-4">
                 <span class="inline-flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#6697b0] inline-block"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#118dff] inline-block"></span>
                   <span>Sales Amount 的總和</span>
                 </span>
                 <span id="due-legend-item" class="inline-flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#d07a7a] inline-block"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#e044a7] inline-block"></span>
                   <span>Sales Amount by Due Date</span>
                 </span>
               </div>
-              <span id="drilldown-peak-badge" class="hidden text-xs font-bold text-[#4a412d] bg-[#ffe074] border border-[#9e8d68] px-2.5 py-0.5 rounded-full">
+              <span id="drilldown-peak-badge" class="hidden text-xs font-bold text-[#1f1a00] bg-[#d9b300] border border-[#e66c37] px-2.5 py-0.5 rounded-full">
                 單日最高：2019-02-25 ($253,915.47)
               </span>
             </div>
@@ -403,14 +418,14 @@
           <section class="xl:col-span-5 pbi-card p-3.5 flex flex-col">
             <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
               <div class="flex items-center gap-2">
-                <h2 class="text-[16px] font-semibold text-[#2f3538]">
+                <h2 class="text-[16px] font-semibold text-[#1f1f1f]">
                   依轉售商國家的訂單數量
                 </h2>
                 <button type="button" data-action="clear-country-filter"
-                  class="country-filter-pill hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#faf0f0] text-[#944848] border border-[#d07a7a] hover:bg-[#f2dada] transition cursor-pointer">
+                  class="country-filter-pill hidden text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#fdf0f8] text-[#6b007b] border border-[#e044a7] hover:bg-[#f9dcf0] transition cursor-pointer">
                 </button>
               </div>
-              <span class="text-xs font-bold bg-[#eff8f4] text-[#3d785e] border border-[#66b08f] px-2.5 py-0.5 rounded-full">
+              <span class="text-xs font-bold bg-[#eef6ff] text-[#12239e] border border-[#118dff] px-2.5 py-0.5 rounded-full">
                 總數量：<span id="country-total-qty" class="tabular-nums">214,378</span> 筆
               </span>
             </div>
@@ -440,9 +455,9 @@
               </button>
             </div>
             <div class="flex items-center gap-2 text-xs text-[#605e5c]">
-              <span>篩選：已排除 <code class="bg-[#f8f6f1] text-[#6e6146] border border-[#9e8d68]/45 px-1.5 py-0.5 rounded">[Not Applicable]</code></span>
+              <span>篩選：已排除 <code class="bg-[#f3f6fc] text-[#12239e] border border-[#744ec2]/40 px-1.5 py-0.5 rounded">[Not Applicable]</code></span>
               <button id="toggle-all-matrix-btn" type="button"
-                class="px-2.5 py-0.5 rounded-full border border-[#9e8d68] bg-[#fdfcf9] hover:bg-[#ffe074]/50 text-[#594f3a] font-medium transition cursor-pointer">
+                class="px-2.5 py-0.5 rounded-full border border-[#744ec2] bg-[#f7f4fd] hover:bg-[#744ec2] text-[#6b007b] hover:text-white font-medium transition cursor-pointer">
                 展開／收合全部類別
               </button>
             </div>
@@ -450,27 +465,27 @@
 
           <!-- 外層包覆 overflow-x-auto 與 min-w 確保手機橫向滑動不擠壓文字與金額 -->
           <div class="overflow-x-auto w-full">
-            <table class="w-full min-w-[460px] border-collapse text-[13px] text-[#2f3538]">
+            <table class="w-full min-w-[460px] border-collapse text-[13px] text-[#1f1f1f]">
               <thead>
-                <tr class="border-b-2 border-[#9e8d68] text-[#2f3538] bg-[#f8f6f1]">
-                  <th class="text-left font-semibold py-1.5 px-2 w-[220px] sm:w-[280px] border-r border-[#9e8d68]">
+                <tr class="border-b-2 border-[#744ec2] text-[#12239e] bg-[#f3f6fc]">
+                  <th class="text-left font-semibold py-1.5 px-2 w-[220px] sm:w-[280px] border-r border-[#744ec2]">
                     Category
                   </th>
                   <th class="text-right font-semibold py-1.5 px-2">
                     <button id="sort-matrix-btn" type="button"
-                      class="inline-flex items-center justify-end gap-1 hover:text-[#6697b0] cursor-pointer ml-auto">
+                      class="inline-flex items-center justify-end gap-1 hover:text-[#118dff] cursor-pointer ml-auto">
                       <span>Sales Amount 的總和</span>
                       <span id="sort-indicator" class="text-[10px]">▼</span>
                     </button>
                   </th>
                 </tr>
               </thead>
-              <tbody id="matrix-tbody" class="divide-y divide-[#ece7dd]">
+              <tbody id="matrix-tbody" class="divide-y divide-[#e6ebf5]">
                 <!-- 由 JavaScript 動態渲染階層式矩陣列 -->
               </tbody>
               <tfoot>
-                <tr class="border-t-2 border-[#9e8d68] font-bold bg-[#f8f6f1]">
-                  <td class="py-2 px-2 border-r border-[#9e8d68]">總計</td>
+                <tr class="border-t-2 border-[#744ec2] font-bold bg-[#f3f6fc] text-[#12239e]">
+                  <td class="py-2 px-2 border-r border-[#744ec2]">總計</td>
                   <td id="matrix-grand-total" class="py-2 px-2 text-right tabular-nums text-[13.5px]">
                     80,450,596.98
                   </td>
@@ -488,7 +503,7 @@
   <footer class="max-w-[1600px] w-full mx-auto px-3 sm:px-4 pb-6 pt-1">
     <div class="pbi-card p-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
       <div class="flex-1 space-y-1.5 text-center md:text-left">
-        <div class="text-sm font-bold text-[#241b15] flex items-center justify-center md:justify-start gap-1.5">
+        <div class="text-sm font-bold text-[#12239e] flex items-center justify-center md:justify-start gap-1.5">
           <span>📱 跨裝置行動分享（GitHub Pages 靜態部署就緒）</span>
         </div>
         <p class="text-xs text-[#605e5c]">
@@ -496,14 +511,14 @@
         </p>
         <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-1">
           <input id="footer-qr-url-input" type="url" placeholder="輸入 GitHub Pages 網址，例如 https://username.github.io/sales-report/"
-            class="text-xs px-2.5 py-1.5 rounded border border-[#d2d0ce] w-full sm:w-[340px] focus:outline-none focus:border-[#1572a2]" />
+            class="text-xs px-2.5 py-1.5 rounded border border-[#d2d0ce] w-full sm:w-[340px] focus:outline-none focus:border-[#118dff]" />
           <button id="footer-qr-regen-btn" type="button"
-            class="text-xs font-bold px-3.5 py-1.5 rounded-full text-white border border-[#4e778c] transition cursor-pointer"
-            style="background-color: var(--morandi-blue);">
+            class="text-xs font-bold px-3.5 py-1.5 rounded-full text-white border border-[#12239e] transition cursor-pointer"
+            style="background-color: var(--pbi-blue);">
             重新產生
           </button>
           <button id="footer-qr-download-btn" type="button"
-            class="text-xs font-semibold px-3.5 py-1.5 rounded-full border border-[#9e8d68] bg-[#fdfcf9] hover:bg-[#ffe074]/50 text-[#594f3a] transition cursor-pointer">
+            class="text-xs font-semibold px-3.5 py-1.5 rounded-full border border-[#744ec2] bg-[#f7f4fd] hover:bg-[#744ec2] text-[#6b007b] hover:text-white transition cursor-pointer">
             ⬇ 下載 QR Code 圖片（PNG）
           </button>
         </div>
@@ -519,9 +534,9 @@
 
   <!-- 📱 頂部按鈕觸發之「手機掃描 QR Code」互動彈窗 -->
   <div id="qr-modal" class="hidden fixed inset-0 z-[2000] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-lg shadow-xl max-w-md w-full p-5 border border-[#edebe9]">
-      <div class="flex items-center justify-between border-b border-[#edebe9] pb-2.5 mb-3">
-        <h3 class="font-bold text-base text-[#1f1f1f]">📱 手機掃描 QR Code 檢視報表</h3>
+    <div class="bg-white rounded-lg shadow-xl max-w-md w-full p-5 border border-[#dde3f2]">
+      <div class="flex items-center justify-between border-b border-[#dde3f2] pb-2.5 mb-3">
+        <h3 class="font-bold text-base text-[#12239e]">📱 手機掃描 QR Code 檢視報表</h3>
         <button id="close-qr-modal-btn" type="button"
           class="text-[#605e5c] hover:text-[#1f1f1f] text-sm font-bold px-2 py-0.5 rounded hover:bg-slate-100 cursor-pointer">
           ✕
@@ -535,16 +550,16 @@
 
         <!-- 自訂 GitHub Pages 網址輸入列 -->
         <div class="w-full space-y-2 mb-3">
-          <label for="modal-qr-url-input" class="block text-xs font-semibold text-[#241b15]">
+          <label for="modal-qr-url-input" class="block text-xs font-semibold text-[#1f1f1f]">
             自訂或貼上 GitHub Pages 正式網址：
           </label>
           <div class="flex gap-1.5">
             <input id="modal-qr-url-input" type="url"
               placeholder="https://your-account.github.io/repo/"
-              class="flex-1 text-xs px-2.5 py-1.5 rounded border border-[#d2d0ce] focus:outline-none focus:border-[#1572a2]" />
+              class="flex-1 text-xs px-2.5 py-1.5 rounded border border-[#d2d0ce] focus:outline-none focus:border-[#118dff]" />
             <button id="modal-qr-regen-btn" type="button"
-              class="text-xs font-bold px-3 py-1.5 rounded-full text-white border border-[#4e778c] shrink-0 cursor-pointer"
-              style="background-color: var(--morandi-blue);">
+              class="text-xs font-bold px-3 py-1.5 rounded-full text-white border border-[#12239e] shrink-0 cursor-pointer"
+              style="background-color: var(--pbi-blue);">
               重新產生
             </button>
           </div>
@@ -552,8 +567,8 @@
 
         <!-- 下載 PNG 按鈕 -->
         <button id="modal-qr-download-btn" type="button"
-          class="w-full py-2 px-4 rounded-full text-xs font-bold text-[#4a412d] border border-[#9e8d68] shadow-xs transition cursor-pointer"
-          style="background: linear-gradient(90deg, var(--morandi-yellow), #ffec9e);">
+          class="w-full py-2 px-4 rounded-full text-xs font-bold text-[#1f1a00] border border-[#e66c37] shadow-xs transition cursor-pointer"
+          style="background: linear-gradient(90deg, var(--pbi-gold), #ffe047);">
           ⬇ 下載 QR Code 圖片（PNG）
         </button>
       </div>
@@ -770,7 +785,37 @@
     let salesChartInstance = null;
     let leafletMap = null;
     let bubbleLayerGroup = null;
+    let positronLayer = null;
+    let mobileWorldLayer = null;
     const countryMarkers = {};
+
+    function isMobileViewport() {
+      return window.innerWidth <= 768;
+    }
+
+    function createPinDivIcon(isSelected, isDimmed) {
+      const fill = isSelected ? "#e044a7" : "#118dff";
+      const stroke = isSelected ? "#d9b300" : "#12239e";
+      const innerDot = isSelected ? "#d9b300" : "#ffffff";
+      const opacity = isDimmed ? 0.35 : 1;
+      const scale = isSelected ? 1.18 : 1;
+      const w = Math.round(26 * scale);
+      const h = Math.round(36 * scale);
+
+      return L.divIcon({
+        className: "pbi-pin-icon",
+        iconSize: [w, h],
+        iconAnchor: [Math.round(w / 2), h],
+        popupAnchor: [0, -h + 4],
+        html: `
+          <svg width="${w}" height="${h}" viewBox="0 0 28 38" style="opacity:${opacity};filter:drop-shadow(0 2px 3px rgba(0,0,0,0.32));" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 1C7.1 1 1.5 6.6 1.5 13.5C1.5 22.8 14 36.5 14 36.5C14 36.5 26.5 22.8 26.5 13.5C26.5 6.6 20.9 1 14 1Z"
+                  fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+            <circle cx="14" cy="13.5" r="4.8" fill="${innerDot}"/>
+          </svg>
+        `
+      });
+    }
 
     function formatCurrency(val, withDollar = true) {
       const fixed = (Math.round((val + Number.EPSILON) * 100) / 100).toLocaleString("en-US", {
@@ -973,14 +1018,14 @@
             datasets: [{
               label: "每日銷售額 (Sales Amount)",
               data: dailyData,
-              borderColor: "#6697b0",
-              backgroundColor: "rgba(102, 151, 176, 0.24)",
+              borderColor: "#118dff",
+              backgroundColor: "rgba(17, 141, 255, 0.22)",
               fill: true,
               tension: 0.25,
               borderWidth: 2.4,
               pointRadius: dailyData.map((_, i) => (i === peakIdx ? 7.5 : 3.2)),
-              pointBackgroundColor: dailyData.map((_, i) => (i === peakIdx ? "#ffe074" : "#66b08f")),
-              pointBorderColor: dailyData.map((_, i) => (i === peakIdx ? "#d07a7a" : "#ffffff")),
+              pointBackgroundColor: dailyData.map((_, i) => (i === peakIdx ? "#d9b300" : "#744ec2")),
+              pointBorderColor: dailyData.map((_, i) => (i === peakIdx ? "#d64550" : "#ffffff")),
               pointBorderWidth: 2
             }]
           },
@@ -999,12 +1044,12 @@
             },
             scales: {
               x: {
-                grid: { color: "#ece7dd" },
+                grid: { color: "#e6ebf5" },
                 ticks: { font: { size: 11 }, color: "#605e5c" }
               },
               y: {
                 beginAtZero: true,
-                grid: { color: "#e6e0d4", borderDash: [3, 3] },
+                grid: { color: "#dde3f2", borderDash: [3, 3] },
                 ticks: {
                   font: { size: 11 },
                   color: "#605e5c",
@@ -1015,7 +1060,7 @@
           }
         });
       } else {
-        // 標準月線面積圖模式：莫蘭迪霧藍（訂單日期） vs 莫蘭迪煙燻粉紅（到期日）
+        // 標準月線面積圖模式：亮天藍（訂單日期） vs 洋紅粉（到期日）
         titleEl.textContent = "依訂單日期/到期日的銷售額";
         drillBtn.textContent = "🔍 向下鑽研：2019年2月每日明細";
         dueLegend.classList.remove("hidden");
@@ -1034,24 +1079,24 @@
               {
                 label: "Sales Amount 的總和",
                 data: orderSeries,
-                borderColor: "#6697b0",
-                backgroundColor: "rgba(102, 151, 176, 0.22)",
+                borderColor: "#118dff",
+                backgroundColor: "rgba(17, 141, 255, 0.20)",
                 fill: true,
                 tension: 0.18,
                 borderWidth: 2.3,
-                pointBackgroundColor: "#6697b0",
+                pointBackgroundColor: "#118dff",
                 pointRadius: filteredRecords.length <= 14 ? 3.5 : 1.8,
                 pointHoverRadius: 5.5
               },
               {
                 label: "Sales Amount by Due Date",
                 data: dueSeries,
-                borderColor: "#d07a7a",
-                backgroundColor: "rgba(208, 122, 122, 0.22)",
+                borderColor: "#e044a7",
+                backgroundColor: "rgba(224, 68, 167, 0.20)",
                 fill: true,
                 tension: 0.18,
                 borderWidth: 2.2,
-                pointBackgroundColor: "#d07a7a",
+                pointBackgroundColor: "#e044a7",
                 pointRadius: filteredRecords.length <= 14 ? 3.5 : 1.8,
                 pointHoverRadius: 5.5
               }
@@ -1100,15 +1145,16 @@
     function initLeafletMap() {
       if (leafletMap || typeof L === "undefined") return;
 
+      const mobile = isMobileViewport();
       leafletMap = L.map("leaflet-map", {
-        center: [24, 12],
-        zoom: 2,
+        center: mobile ? [15, 12] : [24, 12],
+        zoom: mobile ? 1 : 2,
         minZoom: 1,
         maxZoom: 6,
         worldCopyJump: true
       });
 
-      // 預設底圖：灰階極簡地圖（Esri World Light Gray Canvas，免 API Key 且防止 Referer 封鎖）
+      // 預設桌面底圖：灰階極簡地圖（Esri World Light Gray Canvas，免 API Key 且防止 Referer 封鎖）
       const positronBase = L.tileLayer(
         "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
         { attribution: "Tiles &copy; Esri", maxZoom: 16 }
@@ -1117,7 +1163,17 @@
         "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
         { maxZoom: 16, pane: "overlayPane" }
       );
-      const positronLayer = L.layerGroup([positronBase, positronRef]).addTo(leafletMap);
+      positronLayer = L.layerGroup([positronBase, positronRef]);
+
+      // 手機版藍海白陸世界地圖（CartoDB Voyager 無標籤清爽藍海白陸底圖）
+      mobileWorldLayer = L.tileLayer(
+        "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png",
+        {
+          attribution: "&copy; OpenStreetMap &copy; CARTO",
+          subdomains: "abcd",
+          maxZoom: 18
+        }
+      );
 
       // 備選底圖：標準街道圖（Esri World Street Map，防止 Access blocked）
       const osmStandardLayer = L.tileLayer(
@@ -1125,8 +1181,15 @@
         { attribution: "Tiles &copy; Esri", maxZoom: 18 }
       );
 
+      if (mobile) {
+        mobileWorldLayer.addTo(leafletMap);
+      } else {
+        positronLayer.addTo(leafletMap);
+      }
+
       const baseMaps = {
         "灰階極簡地圖（Grayscale）": positronLayer,
+        "藍海白陸世界圖（Mobile World）": mobileWorldLayer,
         "標準街道圖（Street Map）": osmStandardLayer
       };
       L.control.layers(baseMaps, null, { position: "topright", collapsed: true }).addTo(leafletMap);
@@ -1135,11 +1198,26 @@
 
       // 防 Leaflet 地圖破圖機制（ResizeObserver + resize + orientationchange）
       let invalidateTimer = null;
+      let lastMobileState = mobile;
       const safeInvalidateMapSize = () => {
         if (!leafletMap) return;
         clearTimeout(invalidateTimer);
         invalidateTimer = setTimeout(() => {
           leafletMap.invalidateSize({ animate: false });
+          const nowMobile = isMobileViewport();
+          if (nowMobile !== lastMobileState) {
+            lastMobileState = nowMobile;
+            if (nowMobile) {
+              if (leafletMap.hasLayer(positronLayer)) leafletMap.removeLayer(positronLayer);
+              if (!leafletMap.hasLayer(mobileWorldLayer)) mobileWorldLayer.addTo(leafletMap);
+              leafletMap.setView([15, 12], 1);
+            } else {
+              if (leafletMap.hasLayer(mobileWorldLayer)) leafletMap.removeLayer(mobileWorldLayer);
+              if (!leafletMap.hasLayer(positronLayer)) positronLayer.addTo(leafletMap);
+              leafletMap.setView([24, 12], 2);
+            }
+            renderLeafletBubbles(RAW_DATASET.records.filter(r => state.selectedMonthIds.has(r.id)));
+          }
         }, 120);
       };
 
@@ -1191,6 +1269,7 @@
       document.getElementById("country-footer-qty").textContent = formatInteger(totalQtyAllCountries);
 
       const maxQty = Math.max(1, ...Object.values(agg).map(v => v.qty));
+      const useMobilePinStyle = isMobileViewport() || (leafletMap && mobileWorldLayer && leafletMap.hasLayer(mobileWorldLayer));
 
       Object.entries(COUNTRY_META).forEach(([cName, meta]) => {
         const stats = agg[cName];
@@ -1200,23 +1279,31 @@
         const isSelected = state.selectedCountry === cName;
         const isDimmed = state.selectedCountry && !isSelected;
 
-        const marker = L.circleMarker([meta.lat, meta.lng], {
-          radius,
-          color: isSelected ? "#ffe074" : "#4a6f82",
-          weight: isSelected ? 3.5 : 1.8,
-          fillColor: isSelected ? "#d07a7a" : "#66b08f",
-          fillOpacity: isDimmed ? 0.25 : 0.85
-        });
+        const marker = useMobilePinStyle
+          ? L.marker([meta.lat, meta.lng], {
+              icon: createPinDivIcon(isSelected, isDimmed)
+            })
+          : L.circleMarker([meta.lat, meta.lng], {
+              radius,
+              color: isSelected ? "#d9b300" : "#12239e",
+              weight: isSelected ? 3.5 : 1.8,
+              fillColor: isSelected ? "#e044a7" : "#118dff",
+              fillOpacity: isDimmed ? 0.25 : 0.85
+            });
 
         const tooltipHtml = `
           <div style="line-height:1.45;">
-            <div style="font-weight:700;font-size:12.5px;color:#ffe074;">🎄 ${cName}（${meta.zh}）</div>
+            <div style="font-weight:700;font-size:12.5px;color:#d9b300;">📍 ${cName}（${meta.zh}）</div>
             <div>訂單數量：<strong>${formatInteger(qtyRounded)}</strong> 筆</div>
             <div>銷售總額：<strong>${formatCurrency(stats.sales)}</strong></div>
           </div>
         `;
 
-        marker.bindTooltip(tooltipHtml, { className: "pbi-map-tooltip", direction: "top", offset: [0, -4] });
+        marker.bindTooltip(tooltipHtml, {
+          className: "pbi-map-tooltip",
+          direction: "top",
+          offset: useMobilePinStyle ? [0, -32] : [0, -4]
+        });
         marker.bindPopup(tooltipHtml);
 
         marker.on("click", () => {
@@ -1275,11 +1362,11 @@
       categories.forEach(([cat, data]) => {
         const isExpanded = state.expandedCategories.has(cat);
         rowsHtml += `
-          <tr class="hover:bg-[#f4f7f9] transition font-semibold bg-white">
-            <td class="py-1.5 px-2 border-r border-[#9e8d68]">
+          <tr class="hover:bg-[#eef4fc] transition font-semibold bg-white">
+            <td class="py-1.5 px-2 border-r border-[#744ec2]">
               <button type="button" data-matrix-cat="${cat}"
-                class="inline-flex items-center gap-1.5 text-left hover:text-[#6697b0] cursor-pointer w-full">
-                <span class="inline-flex items-center justify-center w-3.5 h-3.5 border border-[#9e8d68] rounded-xs text-[10px] leading-none text-[#6e6146] bg-[#fdfcf9]">
+                class="inline-flex items-center gap-1.5 text-left hover:text-[#118dff] cursor-pointer w-full">
+                <span class="inline-flex items-center justify-center w-3.5 h-3.5 border border-[#744ec2] rounded-xs text-[10px] leading-none text-[#6b007b] bg-[#f7f4fd]">
                   ${isExpanded ? "−" : "+"}
                 </span>
                 <span>${cat}</span>
@@ -1298,12 +1385,12 @@
           sortedChildren.forEach(([bt, val]) => {
             const pct = Math.max(0, Math.min(100, (val / maxBarValue) * 100));
             rowsHtml += `
-              <tr class="hover:bg-[#f3f8f6] transition text-[#2f3538] bg-[#f9f8f4]/80">
-                <td class="py-1.5 pl-7 pr-2 border-r border-[#9e8d68]">${bt}</td>
+              <tr class="hover:bg-[#f2f0fb] transition text-[#1f1f1f] bg-[#f8f9fe]/90">
+                <td class="py-1.5 pl-7 pr-2 border-r border-[#744ec2]">${bt}</td>
                 <td class="py-1 px-2 text-right tabular-nums">
                   <div class="relative flex items-center justify-end h-5">
                     <div class="absolute left-0 top-0.5 bottom-0.5 rounded-full transition-all duration-300"
-                      style="width: ${pct.toFixed(2)}%; background: linear-gradient(90deg, rgba(102, 151, 176, 0.34) 0%, rgba(102, 176, 143, 0.38) 56%, rgba(255, 224, 116, 0.56) 100%);"></div>
+                      style="width: ${pct.toFixed(2)}%; background: linear-gradient(90deg, rgba(17, 141, 255, 0.30) 0%, rgba(116, 78, 194, 0.32) 55%, rgba(224, 68, 167, 0.36) 100%);"></div>
                     <span class="relative z-10 pr-1">${formatCurrency(val, false)}</span>
                   </div>
                 </td>
