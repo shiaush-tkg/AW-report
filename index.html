@@ -192,7 +192,6 @@
     @media (max-width: 768px) {
       #leaflet-map {
         height: 300px;
-        background-color: #b4d8eb;
       }
       .mobile-slicer-collapsed {
         display: none;
@@ -786,7 +785,6 @@
     let leafletMap = null;
     let bubbleLayerGroup = null;
     let positronLayer = null;
-    let mobileWorldLayer = null;
     const countryMarkers = {};
 
     function isMobileViewport() {
@@ -1154,7 +1152,7 @@
         worldCopyJump: true
       });
 
-      // 預設桌面底圖：灰階極簡地圖（Esri World Light Gray Canvas，免 API Key 且防止 Referer 封鎖）
+      // 預設底圖：灰階極簡地圖（Esri World Light Gray Canvas，免 API Key 且防止 Referer 封鎖）
       const positronBase = L.tileLayer(
         "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
         { attribution: "Tiles &copy; Esri", maxZoom: 16 }
@@ -1163,17 +1161,7 @@
         "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
         { maxZoom: 16, pane: "overlayPane" }
       );
-      positronLayer = L.layerGroup([positronBase, positronRef]);
-
-      // 手機版藍海白陸世界地圖（CartoDB Voyager 無標籤清爽藍海白陸底圖）
-      mobileWorldLayer = L.tileLayer(
-        "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png",
-        {
-          attribution: "&copy; OpenStreetMap &copy; CARTO",
-          subdomains: "abcd",
-          maxZoom: 18
-        }
-      );
+      positronLayer = L.layerGroup([positronBase, positronRef]).addTo(leafletMap);
 
       // 備選底圖：標準街道圖（Esri World Street Map，防止 Access blocked）
       const osmStandardLayer = L.tileLayer(
@@ -1181,15 +1169,8 @@
         { attribution: "Tiles &copy; Esri", maxZoom: 18 }
       );
 
-      if (mobile) {
-        mobileWorldLayer.addTo(leafletMap);
-      } else {
-        positronLayer.addTo(leafletMap);
-      }
-
       const baseMaps = {
         "灰階極簡地圖（Grayscale）": positronLayer,
-        "藍海白陸世界圖（Mobile World）": mobileWorldLayer,
         "標準街道圖（Street Map）": osmStandardLayer
       };
       L.control.layers(baseMaps, null, { position: "topright", collapsed: true }).addTo(leafletMap);
@@ -1208,12 +1189,8 @@
           if (nowMobile !== lastMobileState) {
             lastMobileState = nowMobile;
             if (nowMobile) {
-              if (leafletMap.hasLayer(positronLayer)) leafletMap.removeLayer(positronLayer);
-              if (!leafletMap.hasLayer(mobileWorldLayer)) mobileWorldLayer.addTo(leafletMap);
               leafletMap.setView([15, 12], 1);
             } else {
-              if (leafletMap.hasLayer(mobileWorldLayer)) leafletMap.removeLayer(mobileWorldLayer);
-              if (!leafletMap.hasLayer(positronLayer)) positronLayer.addTo(leafletMap);
               leafletMap.setView([24, 12], 2);
             }
             renderLeafletBubbles(RAW_DATASET.records.filter(r => state.selectedMonthIds.has(r.id)));
@@ -1269,7 +1246,7 @@
       document.getElementById("country-footer-qty").textContent = formatInteger(totalQtyAllCountries);
 
       const maxQty = Math.max(1, ...Object.values(agg).map(v => v.qty));
-      const useMobilePinStyle = isMobileViewport() || (leafletMap && mobileWorldLayer && leafletMap.hasLayer(mobileWorldLayer));
+      const useMobilePinStyle = isMobileViewport();
 
       Object.entries(COUNTRY_META).forEach(([cName, meta]) => {
         const stats = agg[cName];
