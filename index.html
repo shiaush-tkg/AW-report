@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <!-- QRCode.js CDN (Canvas 產生可下載 PNG) -->
-  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     /* =====================================================================
      * 主題配色設定（馬卡龍／粉彩色系 Pastel Theme）
@@ -392,7 +392,7 @@
       </div>
 
       <div class="mt-4 flex flex-col items-center justify-center bg-[#FAF9F8] border border-[#EAEAEA] rounded p-4 min-h-[220px]">
-        <canvas id="qrCanvas" class="rounded bg-white p-2 shadow-sm"></canvas>
+        <div id="qrContainer" class="rounded bg-white p-2 shadow-sm flex items-center justify-center min-w-[216px] min-h-[216px]"></div>
         <p id="qrStatusText" class="text-[11px] text-[#605E5C] mt-2 text-center break-all"></p>
       </div>
 
@@ -1261,28 +1261,31 @@
     // QR Code 產生與下載邏輯
     // =========================================================================
     function generateQrCode(targetUrl) {
-      const canvas = document.getElementById("qrCanvas");
+      const container = document.getElementById("qrContainer");
       const statusEl = document.getElementById("qrStatusText");
       const urlToEncode = (targetUrl || "").trim();
+
+      container.innerHTML = "";
 
       if (!urlToEncode) {
         statusEl.textContent = "請輸入有效的網址（例如 GitHub Pages 網址）";
         return;
       }
 
-      if (typeof QRCode !== "undefined" && QRCode.toCanvas) {
-        QRCode.toCanvas(
-          canvas,
-          urlToEncode,
-          { width: 200, margin: 2, color: { dark: "#252423", light: "#FFFFFF" } },
-          (err) => {
-            if (err) {
-              statusEl.textContent = "產生 QR Code 失敗：" + err.message;
-            } else {
-              statusEl.textContent = urlToEncode;
-            }
-          }
-        );
+      if (typeof QRCode !== "undefined") {
+        try {
+          new QRCode(container, {
+            text: urlToEncode,
+            width: 200,
+            height: 200,
+            colorDark: "#252423",
+            colorLight: "#FFFFFF",
+            correctLevel: QRCode.CorrectLevel.M
+          });
+          statusEl.textContent = urlToEncode;
+        } catch (err) {
+          statusEl.textContent = "產生 QR Code 失敗：" + err.message;
+        }
       } else {
         statusEl.textContent = "QR Code 函式庫載入失敗，請確認網路連線。";
       }
@@ -1305,11 +1308,15 @@
     }
 
     function downloadQrPng() {
-      const canvas = document.getElementById("qrCanvas");
-      if (!canvas) return;
+      const container = document.getElementById("qrContainer");
+      if (!container) return;
+      const canvas = container.querySelector("canvas");
+      const img = container.querySelector("img");
+      const dataUrl = canvas ? canvas.toDataURL("image/png") : (img ? img.src : "");
+      if (!dataUrl) return;
       const link = document.createElement("a");
       link.download = "AdventureWorks-Sales-QR.png";
-      link.href = canvas.toDataURL("image/png");
+      link.href = dataUrl;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
